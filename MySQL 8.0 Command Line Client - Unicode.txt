@@ -1,0 +1,265 @@
+Enter password: *****
+Welcome to the MySQL monitor.  Commands end with ; or \g.
+Your MySQL connection id is 19
+Server version: 8.0.42 MySQL Community Server - GPL
+
+Copyright (c) 2000, 2025, Oracle and/or its affiliates.
+
+Oracle is a registered trademark of Oracle Corporation and/or its
+affiliates. Other names may be trademarks of their respective
+owners.
+
+Type 'help;' or '\h' for help. Type '\c' to clear the current input statement.
+
+mysql> show databases;
++--------------------+
+| Database           |
++--------------------+
+| assignment1        |
+| assignment2        |
+| assignment3        |
+| assignment4        |
+| assignment5        |
+| cardpayment        |
+| casestudy          |
+| casestudy1         |
+| coin               |
+| endmodule          |
+| information_schema |
+| may2025batch       |
+| mydatabase         |
+| mysql              |
+| performance_schema |
+| sakila             |
+| shoppingcart       |
+| sys                |
+| uservalidate       |
+| world              |
++--------------------+
+20 rows in set (0.12 sec)
+
+mysql> use casestudy1
+Database changed
+mysql> show tables
+    ->
+    -> ;
+Empty set (0.04 sec)
+
+mysql> use casestudy;
+Database changed
+mysql> show tables;
++-----------------------------+
+| Tables_in_casestudy         |
++-----------------------------+
+| diagnostic_test             |
+| doctors                     |
+| encounter_diagnostic_bridge |
+| encounter_records           |
+| insurance                   |
+| medical_history             |
+| patient_info                |
+| prescription_info           |
+| procedure_surgeries         |
++-----------------------------+
+9 rows in set (0.02 sec)
+
+mysql> table diagnostic_test;
++---------+----------------------+--------------------+------------+
+| test_id | test_name            | result             | test_date  |
++---------+----------------------+--------------------+------------+
+|       1 | Blood Test           | Normal             | 2024-01-15 |
+|       2 | X-Ray Chest          | Clear              | 2024-02-10 |
+|       3 | MRI Brain            | No abnormalities   | 2024-03-05 |
+|       4 | Urine Test           | Infection Detected | 2024-03-20 |
+|       5 | ECG                  | Normal             | 2024-04-12 |
+|       6 | Blood Sugar          | High               | 2024-04-18 |
+|       7 | Liver Function Test  | Normal             | 2024-05-02 |
+|       8 | CT Scan Abdomen      | Gallstones         | 2024-05-22 |
+|       9 | Thyroid Test         | Normal             | 2024-06-15 |
+|      10 | COVID-19 Test        | Negative           | 2024-06-28 |
+|      11 | Allergy Test         | Dust Allergy       | 2024-07-10 |
+|      12 | Eye Test             | Needs Glasses      | 2024-07-25 |
+|      13 | Kidney Function Test | Normal             | 2024-08-09 |
+|      14 | Ultrasound           | Normal             | 2024-08-21 |
+|      15 | CBC Test             | Mild Anemia        | 2024-09-05 |
++---------+----------------------+--------------------+------------+
+15 rows in set (0.12 sec)
+
+mysql> table doctors
+    -> ;
++------+--------------------+--------+-------------------+---------------+-----------------------------+
+| d_id | d_name             | gender | specialization    | contact_no    | email                       |
++------+--------------------+--------+-------------------+---------------+-----------------------------+
+|    1 | Dr. Ramesh Kumar   | Male   | Cardiologist      | +919812345001 | ramesh.kumar@hospital.com   |
+|    2 | Dr. Neha Sharma    | Female | Dermatologist     | +919812345002 | neha.sharma@hospital.com    |
+|    3 | Dr. Arvind Patel   | Male   | Orthopedic        | +919812345003 | arvind.patel@hospital.com   |
+|    4 | Dr. Priya Menon    | Female | Pediatrician      | +919812345004 | priya.menon@hospital.com    |
+|    5 | Dr. Rajesh Gupta   | Male   | Neurologist       | +919812345005 | rajesh.gupta@hospital.com   |
+|    6 | Dr. Sneha Iyer     | Female | Gynecologist      | +919812345006 | sneha.iyer@hospital.com     |
+|    7 | Dr. Karan Malhotra | Male   | General Physician | +919812345007 | karan.malhotra@hospital.com |
+|    8 | Dr. Meera Nair     | Female | Oncologist        | +919812345008 | meera.nair@hospital.com     |
+|    9 | Dr. Anil Verma     | Male   | ENT Specialist    | +919812345009 | anil.verma@hospital.com     |
+|   10 | Dr. Pooja Singh    | Female | Ophthalmologist   | +919812345010 | pooja.singh@hospital.com    |
+|   11 | Dr. Vikram Joshi   | Male   | Psychiatrist      | +919812345011 | vikram.joshi@hospital.com   |
+|   12 | Dr. Anita Rao      | Female | Endocrinologist   | +919812345012 | anita.rao@hospital.com      |
+|   13 | Dr. Suresh Pillai  | Male   | Nephrologist      | +919812345013 | suresh.pillai@hospital.com  |
+|   14 | Dr. Lakshmi Das    | Female | Pulmonologist     | +919812345014 | lakshmi.das@hospital.com    |
+|   15 | Dr. Rohan Desai    | Male   | Surgeon           | +919812345015 | rohan.desai@hospital.com    |
++------+--------------------+--------+-------------------+---------------+-----------------------------+
+15 rows in set (0.05 sec)
+
+mysql> table encounter_diagnostic_bridge;
++------+---------+
+| e_id | test_id |
++------+---------+
+|    1 |       1 |
+|    2 |       2 |
+|    3 |       3 |
+|    4 |       4 |
+|    5 |       5 |
+|    6 |       6 |
+|    7 |       7 |
+|    8 |       8 |
+|    9 |       9 |
+|   10 |      10 |
+|   11 |      11 |
+|   12 |      12 |
+|   13 |      13 |
+|   14 |      14 |
+|   15 |      15 |
++------+---------+
+15 rows in set (0.02 sec)
+
+mysql> table encounter_records;
++------+------+------+----------------+-------------------------+
+| e_id | p_id | d_id | encounter_date | encounter_type          |
++------+------+------+----------------+-------------------------+
+|    1 |    1 |    1 | 2024-01-10     | Checkup                 |
+|    2 |    2 |    4 | 2024-01-15     | Pediatric Visit         |
+|    3 |    3 |    3 | 2024-02-05     | Orthopedic Consultation |
+|    4 |    4 |    6 | 2024-02-12     | Gynecology Checkup      |
+|    5 |    5 |    2 | 2024-02-20     | Skin Allergy            |
+|    6 |    6 |    7 | 2024-03-01     | General Checkup         |
+|    7 |    7 |    5 | 2024-03-08     | Neurology Consultation  |
+|    8 |    8 |    8 | 2024-03-15     | Oncology Review         |
+|    9 |    9 |    9 | 2024-03-22     | ENT Visit               |
+|   10 |   10 |   10 | 2024-04-01     | Eye Test                |
+|   11 |   11 |   11 | 2024-04-08     | Psychiatry Session      |
+|   12 |   12 |   12 | 2024-04-15     | Endocrinology Visit     |
+|   13 |   13 |   13 | 2024-04-20     | Kidney Checkup          |
+|   14 |   14 |   14 | 2024-04-28     | Lung Function Test      |
+|   15 |   15 |   15 | 2024-05-05     | Surgery Follow-up       |
++------+------+------+----------------+-------------------------+
+15 rows in set (0.04 sec)
+
+mysql> table insurance;
++--------------+------+---------------------+---------------+------------+------------+
+| insurance_id | p_id | provider_name       | policy_number | validfrom  | validto    |
++--------------+------+---------------------+---------------+------------+------------+
+|            1 |    1 | Star Health         | STAR12345     | 2023-01-01 | 2026-01-01 |
+|            2 |    2 | ICICI Lombard       | ICICI98765    | 2022-07-15 | 2025-07-15 |
+|            3 |    3 | HDFC Ergo           | HDFC54321     | 2023-03-10 | 2026-03-10 |
+|            4 |    4 | Bajaj Allianz       | BAJAJ11111    | 2022-09-01 | 2025-09-01 |
+|            5 |    5 | Religare Health     | REL12398      | 2023-05-20 | 2026-05-20 |
+|            6 |    6 | Star Health         | STAR56789     | 2023-04-01 | 2026-04-01 |
+|            7 |    7 | New India Assurance | NIA44444      | 2022-12-12 | 2025-12-12 |
+|            8 |    8 | United India        | UI55555       | 2023-02-01 | 2026-02-01 |
+|            9 |    9 | Max Bupa            | MAX99999      | 2022-08-18 | 2025-08-18 |
+|           10 |   10 | ICICI Lombard       | ICICI12321    | 2023-06-25 | 2026-06-25 |
+|           11 |   11 | HDFC Ergo           | HDFC88888     | 2023-01-30 | 2026-01-30 |
+|           12 |   12 | Religare Health     | REL77777      | 2022-10-05 | 2025-10-05 |
+|           13 |   13 | Bajaj Allianz       | BAJAJ22222    | 2023-03-17 | 2026-03-17 |
+|           14 |   14 | Star Health         | STAR33333     | 2023-07-12 | 2026-07-12 |
+|           15 |   15 | United India        | UI66666       | 2022-11-21 | 2025-11-21 |
++--------------+------+---------------------+---------------+------------+------------+
+15 rows in set (0.04 sec)
+
+mysql> table medical_history;
++------+------+--------------+---------------------+
+| h_id | p_id | allergies    | medication          |
++------+------+--------------+---------------------+
+|    1 |    1 | Peanuts      | Paracetamol         |
+|    2 |    2 | Dust         | Cetirizine          |
+|    3 |    3 | Penicillin   | Amoxicillin         |
+|    4 |    4 | Seafood      | Ibuprofen           |
+|    5 |    5 | Pollen       | Loratadine          |
+|    6 |    6 | Latex        | Metformin           |
+|    7 |    7 | None         | Amlodipine          |
+|    8 |    8 | Sulfa Drugs  | Hydrochlorothiazide |
+|    9 |    9 | Milk         | Levothyroxine       |
+|   10 |   10 | Eggs         | Atorvastatin        |
+|   11 |   11 | Shellfish    | Insulin             |
+|   12 |   12 | Insect Bites | Omeprazole          |
+|   13 |   13 | Gluten       | Warfarin            |
+|   14 |   14 | None         | Vitamin D           |
+|   15 |   15 | NSAIDs       | Losartan            |
++------+------+--------------+---------------------+
+15 rows in set (0.03 sec)
+
+mysql> table patient_info;
++------+----------------+---------------+--------+---------------+----------------------------+
+| p_id | p_name         | date_of_birth | gender | contact_no    | email                      |
++------+----------------+---------------+--------+---------------+----------------------------+
+|    1 | Ravi Sharma    | 1990-05-15    | Male   | +919876543210 | ravi.sharma@example.com    |
+|    2 | Neha Patel     | 1985-08-20    | Female | +919123456789 | neha.patel@example.com     |
+|    3 | Amit Verma     | 1978-03-10    | Male   | +919998877665 | amit.verma@example.com     |
+|    4 | Priya Nair     | 1992-07-12    | Female | +919876123456 | priya.nair@example.com     |
+|    5 | Karan Kapoor   | 1988-11-25    | Male   | +919765432198 | karan.kapoor@example.com   |
+|    6 | Sneha Iyer     | 1995-01-08    | Female | +919876543211 | sneha.iyer@example.com     |
+|    7 | Vikram Joshi   | 1975-09-14    | Male   | +919812345678 | vikram.joshi@example.com   |
+|    8 | Anita Rao      | 1983-04-18    | Female | +919876543200 | anita.rao@example.com      |
+|    9 | Rajesh Mehta   | 1997-02-27    | Male   | +919800112233 | rajesh.mehta@example.com   |
+|   10 | Pooja Singh    | 1989-06-30    | Female | +919877665544 | pooja.singh@example.com    |
+|   11 | Arjun Chopra   | 1993-09-21    | Male   | +919888776655 | arjun.chopra@example.com   |
+|   12 | Meera Menon    | 1991-12-05    | Female | +919812398765 | meera.menon@example.com    |
+|   13 | Suresh Gupta   | 1980-07-01    | Male   | +919800998877 | suresh.gupta@example.com   |
+|   14 | Lakshmi Pillai | 1976-10-19    | Female | +919899887766 | lakshmi.pillai@example.com |
+|   15 | Rohan Desai    | 1994-03-23    | Male   | +919888112244 | rohan.desai@example.com    |
++------+----------------+---------------+--------+---------------+----------------------------+
+15 rows in set (0.02 sec)
+
+mysql> table prescription_info;
++-------+------+------+------+-------------------------+-------------------------------+
+| pr_id | p_id | e_id | d_id | medication_name         | dosage                        |
++-------+------+------+------+-------------------------+-------------------------------+
+|     1 |    1 |    1 |    1 | Aspirin                 | 75mg once daily               |
+|     2 |    2 |    2 |    4 | Paracetamol             | 500mg thrice daily            |
+|     3 |    3 |    3 |    3 | Diclofenac              | 50mg twice daily              |
+|     4 |    4 |    4 |    6 | Folic Acid              | 5mg once daily                |
+|     5 |    5 |    5 |    2 | Cetirizine              | 10mg at night                 |
+|     6 |    6 |    6 |    7 | Multivitamin            | 1 tablet once daily           |
+|     7 |    7 |    7 |    5 | Gabapentin              | 300mg twice daily             |
+|     8 |    8 |    8 |    8 | Cyclophosphamide        | 50mg once daily               |
+|     9 |    9 |    9 |    9 | Amoxicillin             | 500mg twice daily             |
+|    10 |   10 |   10 |   10 | Lubricant Eye Drops     | 2 drops twice daily           |
+|    11 |   11 |   11 |   11 | Sertraline              | 50mg once daily               |
+|    12 |   12 |   12 |   12 | Thyroxine               | 100mcg once daily before food |
+|    13 |   13 |   13 |   13 | Furosemide              | 40mg once daily               |
+|    14 |   14 |   14 |   14 | Salbutamol Inhaler      | 2 puffs as needed             |
+|    15 |   15 |   15 |   15 | Amoxicillin-Clavulanate | 625mg twice daily             |
++-------+------+------+------+-------------------------+-------------------------------+
+15 rows in set (0.04 sec)
+
+mysql> table procedure_surgeries;
++--------------+------+----------------------+----------------+--------------------------+
+| procedure_id | e_id | procedure_name       | procedure_date | outcome                  |
++--------------+------+----------------------+----------------+--------------------------+
+|            1 |    1 | Appendectomy         | 2024-01-20     | Successful               |
+|            2 |    2 | Tonsillectomy        | 2024-01-25     | Recovered                |
+|            3 |    3 | Knee Replacement     | 2024-02-15     | Improved Mobility        |
+|            4 |    4 | Cesarean Section     | 2024-02-20     | Mother and Baby Healthy  |
+|            5 |    5 | Skin Biopsy          | 2024-02-28     | Benign Result            |
+|            6 |    6 | Cataract Surgery     | 2024-03-10     | Vision Restored          |
+|            7 |    7 | Brain Tumor Removal  | 2024-03-18     | Partial Success          |
+|            8 |    8 | Chemotherapy Session | 2024-03-25     | Ongoing Treatment        |
+|            9 |    9 | Sinus Surgery        | 2024-04-05     | Breathing Improved       |
+|           10 |   10 | LASIK Eye Surgery    | 2024-04-12     | 20/20 Vision Achieved    |
+|           11 |   11 | Psychiatric Therapy  | 2024-04-18     | Positive Progress        |
+|           12 |   12 | Thyroid Removal      | 2024-04-25     | Stable Condition         |
+|           13 |   13 | Dialysis             | 2024-05-05     | Improved Kidney Function |
+|           14 |   14 | Lung Biopsy          | 2024-05-15     | Malignant Cells Detected |
+|           15 |   15 | Gallbladder Removal  | 2024-05-22     | Successful Recovery      |
++--------------+------+----------------------+----------------+--------------------------+
+15 rows in set (0.02 sec)
+
+mysql>
